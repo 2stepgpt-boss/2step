@@ -13,6 +13,148 @@ button.group.min-h-14 {
   width: fit-content;
 }
 
+/* Phone layouts use the tap-through stacked question deck instead. */
+@media (max-width: 639px) {
+  .mt-8.grid.gap-3.sm\:grid-cols-2 {
+    display: none;
+  }
+}
+
+/* The Articles panel retains search but removes service navigation. */
+.articles-open .question-pad-controls .mt-2.flex,
+.contact-open .question-pad-controls .mt-2.flex {
+  display: none;
+}
+
+/* Quick Info labels sit beside their headings to preserve vertical space. */
+@media (min-width: 640px) {
+  .quick-info-open section.p-4 > div.flex.items-center.gap-2 + p {
+    margin-top: -1.1rem;
+    margin-left: 7.2rem;
+    min-height: 1rem;
+  }
+}
+
+/* Static article index matches the question-pad article-card actions. */
+.article-card-ask > button {
+  margin-top: .5rem;
+  display: inline-flex;
+  width: 100%;
+  align-items: center;
+  justify-content: center;
+  gap: .5rem;
+  border: 1px solid #cbd6af;
+  border-radius: .75rem;
+  background: white;
+  padding: .625rem .75rem;
+  color: #4d5a28;
+  font-size: .875rem;
+  font-weight: 700;
+}
+
+.article-card-ask > button:hover { background: #f5f8eb; }
+
+/* Keep all seven service cards aligned when a desktop service is selected. */
+@media (min-width: 640px) {
+  .service-selected div[class~="mt-8"][class~="grid"][class~="sm:grid-cols-2"],
+  .service-selected aside[class~="sm:-mt-[260px]"] {
+    transform: translateY(41px);
+  }
+}
+
+/* Preview artwork for the first Fractional HC Leadership question. */
+.service-fractional button.group.min-h-14:first-child > span:first-child {
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  background-color: transparent !important;
+  background-image: url('../content/icons/1x512.png');
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.service-fractional button.group.min-h-14:first-child > span:first-child svg {
+  opacity: 0;
+}
+
+.service-fractional button.group.min-h-14:nth-child(2) > span:first-child {
+  width: 40px;
+  height: 40px;
+  border-radius: 0;
+  background-color: transparent !important;
+  background-image: url('../content/icons/2x512-transparent.png');
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.service-fractional button.group.min-h-14:nth-child(2) > span:first-child svg {
+  opacity: 0;
+}
+
+.service-fractional [role="dialog"] .mt-4 > button:first-child > span:first-child {
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  background-color: transparent !important;
+  background-image: url('../content/icons/1x512.png');
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.service-fractional [role="dialog"] .mt-4 > button:first-child > span:first-child svg {
+  opacity: 0;
+}
+
+.service-fractional [role="dialog"] .mt-4 > button:nth-child(2) > span:first-child {
+  width: 34px;
+  height: 34px;
+  border-radius: 0;
+  background-color: transparent !important;
+  background-image: url('../content/icons/2x512-transparent.png');
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.service-fractional [role="dialog"] .mt-4 > button:nth-child(2) > span:first-child svg {
+  opacity: 0;
+}
+
+/* One direct, transparent illustration per starter question (1–24). */
+.service-topic-1 { --question-icon-1: url('../content/icons/1x512.png'); --question-icon-2: url('../content/icons/2x512-transparent.png'); --question-icon-3: url('../content/icons/3x512-transparent.png'); --question-icon-4: url('../content/icons/4x512-transparent.png'); }
+.service-topic-2 { --question-icon-1: url('../content/icons/5x512-transparent.png'); --question-icon-2: url('../content/icons/6x512.png'); --question-icon-3: url('../content/icons/7x512.png'); --question-icon-4: url('../content/icons/8x512.png'); }
+.service-topic-3 { --question-icon-1: url('../content/icons/9x512.png'); --question-icon-2: url('../content/icons/10x512-transparent.png'); --question-icon-3: url('../content/icons/11x512.png'); --question-icon-4: url('../content/icons/12x512.png'); }
+.service-topic-4 { --question-icon-1: url('../content/icons/13x512-transparent.png'); --question-icon-2: url('../content/icons/14x512.png'); --question-icon-3: url('../content/icons/15x512.png'); --question-icon-4: url('../content/icons/16x512.png'); }
+.service-topic-5 { --question-icon-1: url('../content/icons/17x512.png'); --question-icon-2: url('../content/icons/18x512.png'); --question-icon-3: url('../content/icons/19x512.png'); --question-icon-4: url('../content/icons/20x512.png'); }
+.service-topic-6 { --question-icon-1: url('../content/icons/21x512.png'); --question-icon-2: url('../content/icons/22x512.png'); --question-icon-3: url('../content/icons/23x512.png'); --question-icon-4: url('../content/icons/24x512.png'); }
+
+.service-selected button.group.min-h-14 > span:first-child,
+.service-selected [role="dialog"] .mt-4 > button > span:first-child {
+  border-radius: 0;
+  background-color: transparent !important;
+  background-position: center;
+  background-size: contain;
+  background-repeat: no-repeat;
+}
+
+.service-selected button.group.min-h-14 > span:first-child { width: 40px; height: 40px; }
+.service-selected [role="dialog"] .mt-4 > button > span:first-child { width: 34px; height: 34px; }
+.service-selected button.group.min-h-14 > span:first-child svg,
+.service-selected [role="dialog"] .mt-4 > button > span:first-child svg { opacity: 0; }
+
+.service-selected button.group.min-h-14:nth-child(1) > span:first-child,
+.service-selected [role="dialog"] .mt-4 > button:nth-child(1) > span:first-child { background-image: var(--question-icon-1); }
+.service-selected button.group.min-h-14:nth-child(2) > span:first-child,
+.service-selected [role="dialog"] .mt-4 > button:nth-child(2) > span:first-child { background-image: var(--question-icon-2); }
+.service-selected button.group.min-h-14:nth-child(3) > span:first-child,
+.service-selected [role="dialog"] .mt-4 > button:nth-child(3) > span:first-child { background-image: var(--question-icon-3); }
+.service-selected button.group.min-h-14:nth-child(4) > span:first-child,
+.service-selected [role="dialog"] .mt-4 > button:nth-child(4) > span:first-child { background-image: var(--question-icon-4); }
+
+
 .question-resource-badges {
   display: flex;
   flex-wrap: wrap;
@@ -47,4 +189,14 @@ a { color:inherit; text-decoration:none; }
 button, input { font:inherit; }
 .action { display:inline-flex; align-items:center; justify-content:center; gap:.5rem; border:1px solid #e4dfee; border-radius:999px; background:#fff; padding:.72rem 1rem; font-size:.875rem; font-weight:650; color:#242237; box-shadow:0 2px 5px rgba(47,31,91,.07); transition:transform .15s ease, border-color .15s ease; }
 .action:hover { transform:translateY(-1px); border-color:#bba5ec; }
+
+/* Results use the available screen height first; overflow stays inside the answer panel. */
+@media (min-width: 640px) {
+  /* Only a selected service on Home uses the compact question-card spacing. */
+  .home-service-active > .mt-8 { margin-top: .75rem; }
+  .answer-frame .answer-scroll { scrollbar-gutter: stable; }
+  .answer-frame .action { padding: .55rem .72rem; font-size: .78rem; gap: .38rem; }
+  .answer-frame .answer-scroll > h1 { line-height: 1; }
+  .answer-frame .answer-scroll .mt-6 { margin-top: 1rem; }
+}
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior:auto !important; transition-duration:.01ms !important; animation-duration:.01ms !important; } }

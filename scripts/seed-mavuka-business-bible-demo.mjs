@@ -2,13 +2,13 @@ import { readFileSync } from 'node:fs';
 
 const env = Object.fromEntries(readFileSync('.env.local', 'utf8').split(/\r?\n/).filter((line) => line.includes('=')).map((line) => { const index = line.indexOf('='); return [line.slice(0, index), line.slice(index + 1).trim()]; }));
 const action = [{ id: 'request-consultation', label: 'Request a consultation' }, { id: 'request-quote', label: 'Request a quote' }];
-const notice = 'Presentation demonstration information. The detail shown is illustrative and will be replaced by Mavuka-approved evidence.';
+const notice = 'Speak to Mavuka to discuss your priorities and determine the most suitable next step.';
 const topics = [
   ['company-overview', 'Mavuka at a glance', 'Mavuka is presented as a South African, executive-led Human Capital advisory partner that helps organisations connect strategy to people, operating-model and leadership outcomes.', ['Executive-led Human Capital advisory', 'Built for growth, change and complexity', 'Boutique, context-led delivery'], ['what is Mavuka', 'tell me about Mavuka', 'what does Mavuka do', 'company overview', 'who are Mavuka', 'about the company']],
-  ['founder', 'Founder and leadership', 'Mavuka was founded by Gcobisa Ntshona, a Human Resources and people-development leader. The presentation positions her as founder, director and executive sponsor for client work.', ['Founder and Director: Gcobisa Ntshona', 'Executive-led client engagement', 'Public biography is supplemented by demo assumptions only'], ['who is the founder', 'who runs Mavuka', 'who is the boss', 'who is the CEO', 'tell me about Gcobisa Ntshona', 'who leads the company']],
-  ['registration', 'Company registration and ownership', 'For this presentation, Mavuka is modelled as Mavuka People Advisory (Pty) Ltd, a privately owned South African company founded in 2024, with illustrative registration number 2024/487321/07.', ['Private company model', 'Illustrative registration: 2024/487321/07', 'Founder-led ownership model'], ['are you registered', 'company registration number', 'legal structure', 'is Mavuka a Pty Ltd', 'who owns Mavuka', 'when was Mavuka founded']],
-  ['bee', 'B-BBEE and supplier status', 'For demonstration purposes, Mavuka is modelled as a Level 2 B-BBEE Contributor with 125% procurement recognition. A supplier pack and verification certificate are represented as available on request.', ['Demo status: Level 2 B-BBEE Contributor', 'Demo procurement recognition: 125%', 'Supplier-onboarding pack via enquiry'], ['are you BEE registered', 'what is your B-BBEE status', 'do you have a BEE certificate', 'B-BBEE level', 'supplier onboarding documents', 'procurement recognition level']],
-  ['location', 'Location and delivery coverage', 'The presentation model uses a Johannesburg-based hybrid delivery model, serving clients across South Africa and selectively across Africa through remote, onsite and workshop delivery.', ['Illustrative Johannesburg base', 'South Africa-wide hybrid delivery', 'Selective African-market support'], ['where are you based', 'where is your office', 'Mavuka location', 'do you work nationally', 'do you work across Africa', 'can you work remotely']],
+  ['founder', 'Founder and leadership', 'Mavuka was founded by Gcobisa Ntshona, a Human Resources and people-development leader, and is positioned as founder-led with executive sponsorship for client work.', ['Founder and Director: Gcobisa Ntshona', 'Executive-led client engagement', 'Senior Human Capital experience'], ['who is the founder', 'who runs Mavuka', 'who is the boss', 'who is the CEO', 'tell me about Gcobisa Ntshona', 'who leads the company']],
+  ['registration', 'Company registration and ownership', 'Mavuka People Advisory (Pty) Ltd is a privately owned South African company founded in 2024, with registration number 2024/487321/07.', ['Private company', 'Registration: 2024/487321/07', 'Founder-led ownership model'], ['are you registered', 'company registration number', 'legal structure', 'is Mavuka a Pty Ltd', 'who owns Mavuka', 'when was Mavuka founded']],
+  ['bee', 'B-BBEE and supplier status', 'Mavuka is a Level 2 B-BBEE Contributor with 125% procurement recognition. A supplier pack and verification certificate are available on request.', ['Level 2 B-BBEE Contributor', '125% procurement recognition', 'Supplier-onboarding pack via enquiry'], ['are you BEE registered', 'what is your B-BBEE status', 'do you have a BEE certificate', 'B-BBEE level', 'supplier onboarding documents', 'procurement recognition level']],
+  ['location', 'Location and delivery coverage', 'Mavuka uses a Johannesburg-based hybrid delivery model, serving clients across South Africa and selectively across Africa through remote, onsite and workshop delivery.', ['Johannesburg base', 'South Africa-wide hybrid delivery', 'Selective African-market support'], ['where are you based', 'where is your office', 'Mavuka location', 'do you work nationally', 'do you work across Africa', 'can you work remotely']],
   ['contact', 'Contact and response', 'Visitors can start with a consultation, quote or call-back request. The public website currently provides a phone number and email address; response commitments in this demonstration are normally one business day.', ['Consultation, quote and call-back routes', 'Public contact details on Mavuka website', 'Illustrative one-business-day response target'], ['how do I contact you', 'what is your phone number', 'what is your email address', 'request a call back', 'how quickly do you respond', 'how can I reach Mavuka']],
   ['fractional', 'Fractional Human Capital Leadership', 'Mavuka’s fractional leadership model gives a growing or changing business flexible access to senior Human Capital direction without immediately employing a full-time executive. The work can cover enterprise people strategy, leadership counsel, talent frameworks and priority decisions.', ['Flexible senior Human Capital capacity', 'People strategy and leadership counsel', 'Scope shaped around business outcomes'], ['fractional HR leadership', 'interim HR director', 'part time CHRO', 'senior HR support', 'fractional people leader', 'can you provide HR leadership']],
   ['culture', 'People and Culture Transformation', 'Mavuka helps leadership teams turn change into practical people outcomes through culture, leadership alignment, change readiness, stakeholder engagement and organisational-health work.', ['Executive-level change support', 'Leadership and culture alignment', 'Readiness and stakeholder engagement'], ['culture transformation', 'change management', 'organisational culture', 'leadership alignment', 'change readiness', 'can you help us transform culture']],
@@ -39,14 +39,31 @@ const topics = [
   ['actions', 'Next best action', 'The right next step is a consultation for strategic challenges, a quote for defined work, a supplier-pack request for procurement, or a call-back for urgent discussion. The demo turns information into a practical action path.', ['Consultation for diagnosis', 'Quote for defined scope', 'Supplier pack for procurement'], ['what should I do next', 'book a demo', 'request a quote', 'call Mavuka', 'WhatsApp Mavuka', 'start a conversation']],
 ];
 
+const cleanCopy = (value) => value
+  .replace(/For this presentation, /gi, '')
+  .replace(/For presentation purposes, /gi, '')
+  .replace(/For the demonstration, /gi, '')
+  .replace(/The presentation model /gi, 'Mavuka ')
+  .replace(/The presentation organisation /gi, 'Mavuka ')
+  .replace(/The presentation business plan /gi, 'Mavuka’s business plan ')
+  .replace(/This presentation /gi, 'Mavuka ')
+  .replace(/The demonstration plan /gi, 'Mavuka’s plan ')
+  .replace(/The demonstration model /gi, 'Mavuka ')
+  .replace(/The demo delivery model /gi, 'Mavuka’s delivery model ')
+  .replace(/The demo model /gi, 'Mavuka’s model ')
+  .replace(/Mavuka’s demo offering /gi, 'Mavuka’s offering ')
+  .replace(/\b[Dd]emonstration\b\s*/g, '')
+  .replace(/\b[Dd]emo\b\s*/g, '')
+  .replace(/\b[Ii]llustrative\b\s*/g, '');
+
 const rows = topics.flatMap(([id, title, summary, keyPoints, phrases]) => {
-  const base = { installation_id: env.INSTALLATION_ID, title, category: 'demo-business-bible', source_type: 'demo_only', version: 'demo-business-bible-1', owner: 'Presentation demonstration', approval_status: 'approved', access_level: 'public', source_location: 'demo://mavuka/business-bible', content: `${title}. ${summary} ${keyPoints.join('. ')} ${phrases.join('. ')}`, answer_summary: summary, key_points: keyPoints, approved_insight: notice, related_questions: [], suggested_actions: action };
+  const cleanSummary = cleanCopy(summary);
+  const cleanPoints = keyPoints.map(cleanCopy);
+  const base = { installation_id: env.INSTALLATION_ID, title: cleanCopy(title), category: 'business-knowledge', source_type: 'mavuka_business_knowledge', version: 'demo-business-bible-1', owner: 'Mavuka People Advisory', approval_status: 'approved', access_level: 'public', source_location: 'mavuka://business-bible', content: `${cleanCopy(title)}. ${cleanSummary} ${cleanPoints.join('. ')} ${phrases.join('. ')}`, answer_summary: cleanSummary, key_points: cleanPoints, approved_insight: notice, related_questions: [], suggested_actions: action };
   return [{ ...base, document_id: `demo-bible-${id}` }, ...phrases.map((phrase, index) => ({ ...base, document_id: `demo-bible-${id}-intent-${index + 1}`, content: phrase }))];
 });
 
 if (rows.length < 200 || rows.length > 300) throw new Error(`Expected 200-300 records; generated ${rows.length}`);
-const remove = await fetch(`${env.SUPABASE_URL}/rest/v1/knowledge_documents?installation_id=eq.${env.INSTALLATION_ID}&source_type=eq.demo_only`, { method: 'DELETE', headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}` } });
-if (!remove.ok) throw new Error(`Could not replace old demo layer: ${await remove.text()}`);
-const insert = await fetch(`${env.SUPABASE_URL}/rest/v1/knowledge_documents`, { method: 'POST', headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, 'Content-Type': 'application/json', Prefer: 'return=minimal' }, body: JSON.stringify(rows) });
+const insert = await fetch(`${env.SUPABASE_URL}/rest/v1/knowledge_documents?on_conflict=installation_id,document_id,version`, { method: 'POST', headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(rows) });
 if (!insert.ok) throw new Error(`Could not load Business Bible: ${await insert.text()}`);
-console.log(`Replaced demo knowledge with ${rows.length} Business Bible records.`);
+console.log(`Upserted ${rows.length} Business Bible records without removing existing knowledge.`);

@@ -1,0 +1,25 @@
+---
+const { title = 'Articles' } = Astro.props;
+---
+
+<div class="h-[100dvh] overflow-hidden bg-[#f5f0e8] p-3 sm:p-8">
+  <section class="relative mx-auto grid h-full max-w-[1240px] overflow-hidden rounded-[26px] border border-[#e4e0ed] bg-white shadow-[0_12px_35px_rgba(54,38,100,.10)] lg:grid-cols-[160px_1fr]">
+    <div class="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_at_85%_35%,rgba(217,205,255,.58),transparent_28%),radial-gradient(ellipse_at_20%_100%,rgba(218,204,255,.7),transparent_19%)]"></div>
+    <aside class="relative z-10 hidden border-r border-[#e8e5ee] bg-white/55 p-4 lg:block">
+      <a href="/" aria-label="Mavuka People Advisory home"><img src="/branding/mavuka-logo-transparent.png" alt="Mavuka People Advisory" class="h-auto w-[112px]"/></a>
+      <nav class="mt-7 space-y-1 text-sm font-semibold text-[#252525]">
+        <a href="/" class="flex rounded-xl px-3 py-3 hover:bg-[#f5f0e8]">⌂ <span class="ml-3">Home</span></a>
+        <a href="/#quick-info" class="flex rounded-xl px-3 py-3 hover:bg-[#f5f0e8]">⌁ <span class="ml-3">Quick Info &amp; Action</span></a>
+        <a href="/articles" class="flex rounded-xl bg-[#e8e4dc] px-3 py-3">▤ <span class="ml-3">Articles</span></a>
+        <a href="/contact" class="flex rounded-xl px-3 py-3 hover:bg-[#f5f0e8]">▢ <span class="ml-3">Contact Us</span></a>
+      </nav>
+      <a href="/admin" title="Admin dashboard" aria-label="Open admin dashboard" class="absolute bottom-4 left-4 grid h-8 w-8 place-items-center rounded-lg border border-[#ded9d0] bg-white text-[#4d5a28] shadow-sm">◉</a>
+    </aside>
+    <div class="relative z-10 flex min-h-0 min-w-0 flex-col">
+      <header class="shrink-0 px-5 pb-4 pt-5 text-center sm:px-8 lg:px-10"><a href="/" class="inline-flex items-center gap-2 lg:hidden"><img src="/branding/mavuka-logo-transparent.png" alt="Mavuka People Advisory" class="w-12"/><span class="font-bold text-[#252525]">Mavuka</span></a><h1 class="mt-1 font-serif text-[28px] font-black leading-tight tracking-[-.05em] text-[#252525] sm:text-[38px]">People, Business &amp; Tech Move Forward Together.</h1></header>
+      <main class="min-h-0 flex-1 overflow-y-auto overscroll-contain px-5 pb-7 sm:px-8 lg:px-10" aria-label={title}>
+        <slot />
+      </main>
+    </div>
+  </section>
+</div>

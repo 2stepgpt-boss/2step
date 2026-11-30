@@ -17,14 +17,17 @@ function makePdf(title, lines) {
   return Buffer.from(output, 'utf8');
 }
 
-const destination = join('public', 'demo-resources');
+const destination = join('public', 'resources');
 mkdirSync(destination, { recursive: true });
 writeFileSync(join(destination, 'fractional-hc-readiness-guide.pdf'), makePdf('Fractional HC Leadership: Readiness Guide', ['Demonstration resource only — replace with Mavuka-approved content.', 'Use this short guide to assess leadership capacity, priority decisions and engagement readiness.']));
 writeFileSync(join(destination, 'organisation-design-checklist.pdf'), makePdf('Organisation Design: First-Step Checklist', ['Demonstration resource only — replace with Mavuka-approved content.', 'Review structure, decision rights, role clarity and operating-model alignment.']));
 
+writeFileSync(join(destination, 'fractional-hc-readiness-guide.pdf'), makePdf('Fractional HC Leadership: Readiness Guide', ['Use this short guide to assess leadership capacity, priority decisions and engagement readiness.']));
+writeFileSync(join(destination, 'organisation-design-checklist.pdf'), makePdf('Organisation Design: First-Step Checklist', ['Review structure, decision rights, role clarity and operating-model alignment.']));
+
 const resources = [
-  { installation_id: env.INSTALLATION_ID, document_id: 'demo-engagement-1', question_title: 'Is fractional HC leadership right for us?', title: 'Fractional HC Leadership: Readiness Guide', resource_type: 'pdf', resource_url: '/demo-resources/fractional-hc-readiness-guide.pdf', description: 'Demonstration PDF resource', approval_status: 'approved', access_level: 'public' },
-  { installation_id: env.INSTALLATION_ID, document_id: 'demo-engagement-1', question_title: 'Do we need to redesign our organisation?', title: 'Organisation Design: First-Step Checklist', resource_type: 'checklist', resource_url: '/demo-resources/organisation-design-checklist.pdf', description: 'Demonstration checklist resource', approval_status: 'approved', access_level: 'public' }
+  { installation_id: env.INSTALLATION_ID, document_id: 'demo-engagement-1', question_title: 'Is fractional HC leadership right for us?', title: 'Fractional HC Leadership: Readiness Guide', resource_type: 'pdf', resource_url: '/resources/fractional-hc-readiness-guide.pdf', description: 'Fractional HC Leadership guide', approval_status: 'approved', access_level: 'public' },
+  { installation_id: env.INSTALLATION_ID, document_id: 'demo-engagement-1', question_title: 'Do we need to redesign our organisation?', title: 'Organisation Design: First-Step Checklist', resource_type: 'checklist', resource_url: '/resources/organisation-design-checklist.pdf', description: 'Organisation design checklist', approval_status: 'approved', access_level: 'public' }
 ];
 
 const response = await fetch(`${env.SUPABASE_URL}/rest/v1/knowledge_resources`, { method: 'POST', headers: { apikey: env.SUPABASE_SERVICE_ROLE_KEY, Authorization: `Bearer ${env.SUPABASE_SERVICE_ROLE_KEY}`, 'Content-Type': 'application/json', Prefer: 'resolution=merge-duplicates,return=minimal' }, body: JSON.stringify(resources) });

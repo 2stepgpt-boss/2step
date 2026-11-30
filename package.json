@@ -11,7 +11,8 @@
     "seed:mavuka-questions": "node --use-system-ca scripts/seed-mavuka-question-bank.mjs",
     "seed:mavuka-demo": "node --use-system-ca scripts/seed-mavuka-demo-only.mjs",
     "seed:mavuka-expanded-demo": "node --use-system-ca scripts/seed-mavuka-expanded-demo.mjs",
-    "seed:mavuka-business-bible": "node --use-system-ca scripts/seed-mavuka-business-bible-demo.mjs"
+    "seed:mavuka-business-bible": "node --use-system-ca scripts/seed-mavuka-business-bible-demo.mjs",
+    "seed:mavuka-card-answers": "node --use-system-ca scripts/seed-mavuka-card-answers.mjs"
   },
   "dependencies": {
     "@astrojs/react": "latest",

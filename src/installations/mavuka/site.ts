@@ -1,6 +1,6 @@
 export const siteConfig = {
   brand: 'Mavuka People Advisory',
-  hero: { title: 'Where People, Business and Technology Move Forward Together.', subtitle: 'Strategic consulting that helps organisations navigate change, strengthen people capabilities and build sustainable growth.' },
+  hero: { title: 'People, Business & Tech Move Forward Together.', subtitle: 'Strategic consulting that helps organisations navigate change, strengthen people capabilities and build sustainable growth.' },
   navigation: [{ label:'Home', type:'home' }, { label:'Quick Info & Action', type:'home', category:'quick-action' }, { label:'Articles', type:'articles' }, { label:'Contact Us', type:'contact' }],
   cards: [
     { title:'Explore Our Services', description:'Discover how Mavuka can support your organisation.', question:'What consultancy services does Mavuka People Advisory provide?', type:'general', category:'people-advisory' },
